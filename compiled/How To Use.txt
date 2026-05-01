@@ -1,0 +1,107 @@
+inZOI ModKit Packager
+=====================
+A GUI wrapper around Unreal Engine's Automation Tool (RunUAT) for cooking
+and packaging inZOI mods using the stripped inZOI ModKit.
+
+
+REQUIREMENTS
+------------
+- Windows 10 or 11
+- The inZOI ModKit installed (the stripped UE 5.6.1 build distributed with
+  inZOI's modding tools)
+- A .uproject file for your mod project
+
+
+GETTING STARTED
+---------------
+1. Launch "inZOI ModKit Packager.exe".
+2. Fill in the three path fields:
+
+     ModKit Root   - Top-level folder of the inZOI ModKit (the folder that
+                     contains Engine\)
+     Project File  - Your .uproject file
+     Archive Dir   - Folder where the final packaged output will be written
+
+3. Choose your options (see below).
+4. Click one of the three action buttons.
+5. Settings are remembered between sessions -- click Save Settings to
+   persist them.
+
+
+OPTIONS
+-------
+These checkboxes map directly to RunUAT BuildCookRun flags.
+
+  Skip Build  (-skipbuild)   Skip the UBT compile step.
+                              REQUIRED for the stripped ModKit -- always on.
+  Pak         (-pak)          Create a .pak file.
+                              REQUIRED -- always on.
+  IoStore     (-iostore)      Create IoStore containers (.utoc / .ucas).
+                              REQUIRED -- always on.
+  Compressed  (-compressed)   Compress packaged output to reduce file size.
+  Stage       (-stage)        Copy cooked output to the staging directory.
+                              REQUIRED -- always on.
+  Archive     (-archive)      Copy staged output to the Archive Dir.
+  Package     (-package)      Run the final package step.
+                              REQUIRED -- always on.
+  Prereqs     (-prereqs)      Bundle prerequisite redistributables.
+  Manifests   (-manifests)    Generate file manifest listings alongside output.
+
+Options marked REQUIRED are locked on because the stripped ModKit cannot
+function without them.
+
+
+ACTION BUTTONS
+--------------
+  Cook Only      - Runs the cook pass (processes assets) without packaging.
+                   Useful for checking that assets compile cleanly.
+  Package Only   - Skips cook, packages whatever cooked content already
+                   exists in the project's Saved\Cooked folder.
+  Cook + Package - Runs both passes end-to-end -- the normal full workflow.
+  Stop           - Terminates the running UAT process immediately.
+
+
+OUTPUT LOG
+----------
+The log panel shows live output from UAT with colour-coded lines:
+
+  Cyan   - informational messages
+  Yellow - warnings
+  Red    - errors / failures
+  Teal   - success / completion messages
+
+The status bar at the bottom shows the last status and the final exit code
+when a run completes. Exit code 0 = success.
+
+
+COMMAND PREVIEW
+---------------
+The Command Preview box shows the exact RunUAT command that will be
+executed based on your current settings. It updates live as you change
+paths and options.
+
+
+SETTINGS FILE
+-------------
+Settings are saved to modkit_packager_settings.json in the same folder as
+the executable. Delete this file to reset everything to defaults.
+
+
+TROUBLESHOOTING
+---------------
+"RunUAT.bat not found"
+  Your ModKit Root path is wrong or points to the wrong folder. It should
+  be the folder that contains Engine\Build\BatchFiles\RunUAT.bat.
+
+Process exits with a non-zero code
+  Scroll up in the Output log and look for red lines. UAT writes detailed
+  error information inline. Common causes:
+    - The project path is wrong or the .uproject file is missing
+    - The Archive Dir does not exist or is not writable
+    - A content asset failed to cook -- the UAT log will name the asset
+
+UnrealGame.target stub
+  The packager automatically creates a UnrealGame.target stub in the
+  ModKit's Engine\Binaries\Win64\ folder if one is missing. This file is
+  required by UAT and is not included in the stripped ModKit distribution.
+  The stub is safe to leave in place.
