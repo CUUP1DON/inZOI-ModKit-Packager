@@ -63,12 +63,6 @@ python _make_icon.py
 pyinstaller "inZOI ModKit Packager.spec" --clean --distpath output
 ```
 
-### Notes
-
-- The generated `icon/Inzoibuild.ico` is a build artifact and is not committed to source control.
-- `app.manifest` is embedded into the EXE by PyInstaller and declares `PerMonitorV2` DPI awareness so the taskbar and title-bar icons are crisp at any display scale.
-- Settings are stored at runtime next to the EXE (`modkit_packager_settings.json`), not inside the bundle.
-
 ---
 
 ## Running from Source (no build)
