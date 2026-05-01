@@ -73,9 +73,3 @@ python modkit_packager.py
 ```
 
 The app detects whether it is running frozen or from source and adjusts asset and settings paths accordingly.
-
----
-
-## Usage
-
-See [compiled/README.txt](compiled/README.txt) for full end-user documentation.
