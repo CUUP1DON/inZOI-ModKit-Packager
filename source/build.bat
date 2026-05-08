@@ -39,6 +39,8 @@ pyinstaller ^
   --collect-all sv_ttk ^
   --collect-all PIL ^
   --add-data "icon/Inzoibuild copy.png;icon" ^
+  --add-data "icon/Inzoibuild.ico;icon" ^
+  --icon "icon/Inzoibuild.ico" ^
   --name "inZOI ModKit Packager" ^
   modkit_packager.py >> %LOG% 2>&1
 if errorlevel 1 (

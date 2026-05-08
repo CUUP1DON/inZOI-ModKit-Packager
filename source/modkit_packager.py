@@ -526,7 +526,8 @@ class ModKitPackager:
             try:
                 self.process = subprocess.Popen(
                     cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, bufsize=1, creationflags=subprocess.CREATE_NO_WINDOW)
+                    text=True, encoding='utf-8', errors='replace',
+                    bufsize=1, creationflags=subprocess.CREATE_NO_WINDOW)
                 for raw in self.process.stdout:
                     line = raw.rstrip()
                     if not line:

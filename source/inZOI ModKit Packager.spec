@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all
 
-datas = [('icon/Inzoibuild copy.png', 'icon')]
+datas = [('icon/Inzoibuild copy.png', 'icon'), ('icon/Inzoibuild.ico', 'icon')]
 binaries = []
 hiddenimports = []
 tmp_ret = collect_all('sv_ttk')
@@ -44,4 +44,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=['icon\\Inzoibuild.ico'],
 )
